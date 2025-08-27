@@ -1,0 +1,23 @@
+local spinRemote = game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("SpinFamily")
+local familyData = game:GetService("ReplicatedStorage"):WaitForChild("PlayerData"):WaitForChild(game.Players.LocalPlayer.Name):WaitForChild("Family")
+
+-- Lista de famílias desejadas (adicione os nomes exatos das míticas/lendárias)
+local raras = {
+    ["Yeager"] = true,
+    ["Ackerman"] = true,
+    ["Reiss"] = true,
+    ["Tybur"] = true
+}
+
+while true do
+    task.wait(0.5)
+    spinRemote:InvokeServer("Spin")
+    
+    local atual = familyData.Value
+    print("Família atual: " .. atual)
+
+    if raras[atual] then
+        print("🎯 Família rara obtida: " .. atual)
+        break
+    end
+end
